@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PlaceWise</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav>
+  <div class="brand-badge">🎓 CampusPlacements</div>
+  <div class="nav-actions">
+    <a href="/dashboard" class="nav-btn">Dashboard</a>
+    {% if session.role == 'admin' %}
+      <a href="/add" class="nav-btn">Add Company</a>
+      <a href="/export" class="nav-btn">Download Excel</a>
+    {% endif %}
+    <a href="/logout" class="nav-btn logout-btn">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

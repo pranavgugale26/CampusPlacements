@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Up | PlacementWise</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="auth-wrapper placement-bg">
+  <div class="auth-card">
+    <h2>Create your PlacementWise account</h2>
+    <p class="subtitle">Start tracking campus opportunities</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="popup">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <input type="text" name="username" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="College Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+
+      <select name="role" required>
+        <option value="" disabled selected>Select role</option>
+        <option value="student">Student</option>
+        <option value="admin">Admin / Placement Cell</option>
+      </select>
+
+      <button class="primary-btn" type="submit">Create Account</button>
+    </form>
+
+    <p class="switch">
+      Already have an account?
+      <a href="/">Login</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
